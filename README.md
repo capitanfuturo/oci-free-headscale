@@ -29,13 +29,17 @@ Note: the OCI free tier limits you to 2 API keys per user at a time — if you a
 
 ## Adopting the existing server
 
-The server is already running (created by the old Pulumi project). Import it into Terraform state once, without recreating anything:
+If the server already exists in OCI, import it into Terraform state once, without recreating anything:
 
-1. Get the OCIDs from the old Pulumi stack (field `id` of each resource), or from the OCI console:
+1. List the OCIDs of the resources in the `oci-free` compartment (or copy them from the OCI console):
 
    ```
-   pulumi stack export --stack oci-free > pulumi-state.json
+   oci search resource structured-search --query-text \
+     "query all resources where compartmentId = '<COMPARTMENT_OCID>'" \
+     --query 'data.items[].{type:"resource-type", name:"display-name", id:identifier}' --output table
    ```
+
+   The NSG rule id is not listed there: get it with `oci network nsg rules list --nsg-id <NSG_OCID> --query 'data[].id'` and write it as `networkSecurityGroups/<NSG_OCID>/securityRules/<RULE_ID>`.
 
 2. Fill them in:
 

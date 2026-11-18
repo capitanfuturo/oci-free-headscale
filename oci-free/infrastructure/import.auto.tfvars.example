@@ -1,5 +1,5 @@
 # Copy to import.auto.tfvars and fill with the OCIDs of the existing server.
-# Quick source: `pulumi stack export` from the old repo (field "id" of each resource).
+# See README "Adopting the existing server" to find them.
 import_ids = {
   compartment              = "ocid1.compartment.oc1..xxx"
   vcn                      = "ocid1.vcn.oc1.xxx"
