@@ -1,0 +1,5 @@
+.env
+/bin/
+oci-free/infrastructure/.terraform/
+oci-free/infrastructure/*.tfstate*
+oci-free/infrastructure/import.auto.tfvars

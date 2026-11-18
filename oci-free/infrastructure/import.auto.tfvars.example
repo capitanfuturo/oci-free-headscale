@@ -1,0 +1,16 @@
+# Copy to import.auto.tfvars and fill with the OCIDs of the existing server.
+# Quick source: `pulumi stack export` from the old repo (field "id" of each resource).
+import_ids = {
+  compartment              = "ocid1.compartment.oc1..xxx"
+  vcn                      = "ocid1.vcn.oc1.xxx"
+  internet_gateway         = "ocid1.internetgateway.oc1.xxx"
+  route_table              = "ocid1.routetable.oc1.xxx"
+  security_list            = "ocid1.securitylist.oc1.xxx"
+  subnet                   = "ocid1.subnet.oc1.xxx"
+  nsg                      = "ocid1.networksecuritygroup.oc1.xxx"
+  nsg_rule                 = "networkSecurityGroups/ocid1.networksecuritygroup.oc1.xxx/securityRules/XXXXXX"
+  instance                 = "ocid1.instance.oc1.xxx"
+  public_ip                = "ocid1.publicip.oc1.xxx"
+  backup_policy            = "ocid1.volumebackuppolicy.oc1.xxx"
+  backup_policy_assignment = "ocid1.volumebackuppolicyassign.oc1.xxx"
+}

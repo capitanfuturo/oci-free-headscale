@@ -1,0 +1,6 @@
+---
+- name: Restart headscale
+  ansible.builtin.command: docker compose -f {{ headscale_data_dir }}/docker-compose.yml restart headscale
+
+- name: Restart headplane
+  ansible.builtin.command: docker compose -f {{ headscale_data_dir }}/docker-compose.yml restart headplane

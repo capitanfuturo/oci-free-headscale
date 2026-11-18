@@ -1,0 +1,29 @@
+
+services:
+  oci:
+    build:
+      context: docker
+    image: oci-terraform-tooling
+    environment:
+      HISTFILE: /home/oci/history/.bash_history
+      HOST_UID: ${HOST_UID:-1000}
+      HOST_GID: ${HOST_GID:-1000}
+      USER_OCID: ${USER_OCID}
+      FINGERPRINT: ${FINGERPRINT} 
+      TENANCY_OCID: ${TENANCY_OCID} 
+      PRIVATE_KEY_PATH: /home/oci/.ssh/${PRIVATE_KEY_NAME}
+      INSTANCE_PUBLIC_KEY_NAME: /home/oci/.ssh/${INSTANCE_PUBLIC_KEY_NAME}
+      REGION: ${REGION}
+      NOIP_HOSTNAMES: ${NOIP_HOSTNAMES}
+      NOIP_USERNAME: ${NOIP_USERNAME}
+      NOIP_PASSWORD: ${NOIP_PASSWORD}
+
+    volumes:
+      - .:/code
+      - ~/.ssh:/host-ssh
+      - ~/.oci:/home/oci/.oci
+      - oci-terraform-history-volume:/home/oci/history
+
+volumes:
+  oci-terraform-history-volume:
+    driver: local
