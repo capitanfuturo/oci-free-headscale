@@ -45,6 +45,16 @@
     state: absent
     autoremove: true
 
+# apt-daily can hang holding the apt lock and block this playbook
+- name: Disable apt-daily timers
+  systemd:
+    name: "{{ item }}"
+    state: stopped
+    enabled: false
+  loop:
+    - apt-daily.timer
+    - apt-daily-upgrade.timer
+
 # updates packages
 - name: Include robertdebock.update
   include_role:
