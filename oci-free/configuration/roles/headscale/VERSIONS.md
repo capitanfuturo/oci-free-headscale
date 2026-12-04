@@ -2,12 +2,14 @@
 
 Pinned versions live in `defaults/main.yml` (`headscale_version`, `headplane_version`).
 
-## Last check: 2026-11-16
+## Last check: 2026-12-04
 
 | Component | Pinned | Latest upstream | Released | Source |
 |---|---|---|---|---|
-| headscale | 0.29.7 | v0.29.7 | 2026-10-30 | https://github.com/juanfont/headscale/releases/tag/v0.29.7 |
+| headscale | 0.29.8 | v0.29.8 | 2026-11-26 | https://github.com/juanfont/headscale/releases/tag/v0.29.8 |
 | headplane | 0.8.2 | v0.8.2 | 2026-10-22 | https://github.com/tale/headplane/releases/tag/v0.8.2 |
+
+Bumped headscale 0.29.7 → 0.29.8 on 2026-12-04: peers now carry their own capability version, fixing connections between Tailscale >= v1.106 and older clients. No config schema changes. Minimum supported Tailscale client: v1.80.0.
 
 Bumped headscale 0.29.6 → 0.29.7 on 2026-11-16: security release (DoS fixes from oss-scanner/Tailworm findings), no config schema changes. Metrics no longer exposed via Noise to unregistered clients. Upstream also recommends Tailscale clients >= v1.104.4 on nodes.
 

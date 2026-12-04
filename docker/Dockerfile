@@ -1,4 +1,4 @@
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 RUN export DEBIAN_FRONTEND=noninteractive && \
     apt-get update && apt-get -y install --no-install-recommends \ 
@@ -10,7 +10,7 @@ RUN export DEBIAN_FRONTEND=noninteractive && \
     make && \
     apt-get clean all
 
-ARG TERRAFORM_VERSION=1.9.8
+ARG TERRAFORM_VERSION=1.17.3
 RUN apt-get update && apt-get -y install --no-install-recommends unzip openssh-client && apt-get clean all && \
     arch=$(dpkg --print-architecture) && \
     curl -fsSLo /tmp/tf.zip https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_${arch}.zip && \
