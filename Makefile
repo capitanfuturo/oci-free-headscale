@@ -12,5 +12,15 @@ code:
 
 ##oci: @ Run oci tool image
 oci:
-	docker-compose build
-	HOST_UID=$$(id -u) HOST_GID=$$(id -g) docker-compose run --rm oci
+	docker compose build
+	HOST_UID=$$(id -u) HOST_GID=$$(id -g) docker compose run --rm oci
+
+##ansible: @ Run ansible tool image
+ansible:
+	docker compose build
+	HOST_UID=$$(id -u) HOST_GID=$$(id -g) docker compose run --rm ansible
+
+##terraform: @ Run terraform tool image
+terraform:
+	docker compose build
+	HOST_UID=$$(id -u) HOST_GID=$$(id -g) docker compose run --rm terraform

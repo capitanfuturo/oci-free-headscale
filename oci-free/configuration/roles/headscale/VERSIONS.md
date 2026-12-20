@@ -2,12 +2,14 @@
 
 Pinned versions live in `defaults/main.yml` (`headscale_version`, `headplane_version`).
 
-## Last check: 2026-12-04
+## Last check: 2026-12-20
 
 | Component | Pinned | Latest upstream | Released | Source |
 |---|---|---|---|---|
-| headscale | 0.29.8 | v0.29.8 | 2026-11-26 | https://github.com/juanfont/headscale/releases/tag/v0.29.8 |
-| headplane | 0.8.2 | v0.8.2 | 2026-10-22 | https://github.com/tale/headplane/releases/tag/v0.8.2 |
+| headscale | 0.29.8 | v0.29.8 (pre: v0.30.0-alpha.1) | 2026-11-26 | https://github.com/juanfont/headscale/releases/tag/v0.29.8 |
+| headplane | 0.8.3 | v0.8.3 | 2026-12-13 | https://github.com/tale/headplane/releases/tag/v0.8.3 |
+
+Bumped headplane 0.8.2 → 0.8.3 on 2026-12-20: agent no longer crashes when Headscale sends a machine without an address, and now trusts extra CAs from `NODE_EXTRA_CA_CERTS` / `headscale.tls_cert_path`. No config schema changes. Headscale stays at 0.29.8 (latest stable; `v0.30.0-alpha.1` is a pre-release with breaking config/CLI changes and irreversible DB migrations).
 
 Bumped headscale 0.29.7 → 0.29.8 on 2026-12-04: peers now carry their own capability version, fixing connections between Tailscale >= v1.106 and older clients. No config schema changes. Minimum supported Tailscale client: v1.80.0.
 
