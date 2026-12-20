@@ -45,5 +45,12 @@ export TF_VAR_region=${REGION}
 export TF_VAR_instance_public_key_path=${INSTANCE_PUBLIC_KEY_NAME}
 terraform init -input=false
 
+if [ ! -f /home/oci/.bashrc ]; then
+    cat > /home/oci/.bashrc <<'EOF'
+[ -f /usr/share/bash-completion/bash_completion ] && . /usr/share/bash-completion/bash_completion
+complete -C /usr/local/bin/terraform terraform
+EOF
+fi
+
 cd /code/oci-free
-bash
+exec bash

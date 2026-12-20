@@ -1,7 +1,12 @@
 {{ headscale_public_url | regex_replace('^https?://', '') }} {
 
-	handle /admin* {
-		reverse_proxy headplane:3000
+	@admin path /admin*
+	handle @admin {
+		@allowed remote_ip 100.64.0.0/10 private_ranges
+		handle @allowed {
+			reverse_proxy headplane:3000
+		}
+		respond "Forbidden" 403
 	}
 
 	handle {

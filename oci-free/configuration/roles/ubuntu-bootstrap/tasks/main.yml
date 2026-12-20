@@ -38,6 +38,36 @@
     name: jq
     state: present
 
+- name: Install fail2ban
+  apt:
+    name: fail2ban
+    state: present
+
+- name: Enable and start fail2ban
+  systemd:
+    name: fail2ban
+    state: started
+    enabled: true
+  when: not ansible_check_mode
+
+- name: Harden SSH configuration
+  copy:
+    dest: /etc/ssh/sshd_config.d/99-hardening.conf
+    mode: "0644"
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      X11Forwarding no
+      AllowUsers ubuntu
+  register: sshd_hardening
+
+- name: Reload ssh service
+  systemd:
+    name: ssh
+    state: reloaded
+  when: sshd_hardening.changed
+
 # remove automatic updates
 - name: Remove unattended-upgrades
   apt:

@@ -17,8 +17,8 @@ locals {
   tag      = "oci-free"
   all_ip   = "0.0.0.0/0"
   vcn_cidr = "10.10.10.0/24"
-  # TCP ingress ports open to the world: ssh, http, https
-  tcp_ports = { 22 = "SSH", 80 = "HTTP", 443 = "HTTPS" }
+  # TCP ingress ports open to the world: http, https
+  tcp_ports = { 80 = "HTTP", 443 = "HTTPS" }
 
   vm_os_name        = "Canonical Ubuntu"
   vm_os_version     = "24.04"
@@ -72,6 +72,16 @@ resource "oci_core_default_security_list" "this" {
         min = ingress_security_rules.key
         max = ingress_security_rules.key
       }
+    }
+  }
+
+  ingress_security_rules {
+    protocol    = "6"
+    source      = var.ssh_allowed_cidr
+    description = "SSH from allowed CIDR"
+    tcp_options {
+      min = 22
+      max = 22
     }
   }
 

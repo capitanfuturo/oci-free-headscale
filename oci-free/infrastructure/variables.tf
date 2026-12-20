@@ -16,3 +16,9 @@ variable "import_ids" {
   type    = map(string)
   default = {}
 }
+
+# CIDR allowed to reach SSH (port 22). Set to "<your-ip>/32" to lock down SSH access.
+variable "ssh_allowed_cidr" {
+  type    = string
+  default = "0.0.0.0/0"
+}
